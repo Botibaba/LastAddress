@@ -1,0 +1,13 @@
+import type {Feature,FeatureCollection,Polygon,MultiPolygon,Point} from 'geojson';
+export type AreaGeometry=Polygon|MultiPolygon;
+export type Owner={alias:string;share:number};
+export type ParcelProps={id:string;dag:string;mouza:string;recordRef:string;tenure:string;owners:Owner[];provenance:string};
+export type Parcel=Feature<Polygon,ParcelProps>;
+export type CandidateProps={id:string;name:string;schoolKm:number;clinicKm:number;roadKm:number;provenance:string};
+export type Candidate=Feature<Point,CandidateProps>;
+export type AreaCollection=FeatureCollection<AreaGeometry>;
+export type Observation={year:number;scenes:{id:string;datetime:string;cloudCover:number;assets:Record<string,string>}[];coverage:number;comparableCoverage:number;waterKm2:number|null;lossKm2:number|null;gainKm2:number|null};
+export type Manifest={source:string;bbox:[number,number,number,number];resolutionM:number|null;ndwiThreshold:number|null;baselineYear:number;notice:string;years:Observation[]};
+export type ParcelAnalysis={id:string;areaM2:number;lossM2:number;lossPercent:number;unknownM2:number;unknownPercent:number;classification:'Potential overlap'|'No mapped change'|'Insufficient coverage'};
+export type YearData={observation:Observation;water:AreaCollection;loss:AreaCollection;gain:AreaCollection;unknown:AreaCollection;analysis:ParcelAnalysis[]};
+export type Bootstrap={manifest:Manifest;dataMode:'satellite'|'synthetic';parcels:FeatureCollection<Polygon,ParcelProps>;candidates:FeatureCollection<Point,CandidateProps>;registryMode:'bundled'|'postgresql'};

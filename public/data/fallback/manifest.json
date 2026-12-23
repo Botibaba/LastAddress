@@ -1,0 +1,42 @@
+{
+  "source": "Fictional water geometry fallback - not satellite data",
+  "bbox": [
+    89.68,
+    24.4,
+    89.8,
+    24.5
+  ],
+  "resolutionM": null,
+  "ndwiThreshold": null,
+  "baselineYear": 2019,
+  "notice": "Synthetic demonstration shapes. Do not infer real changes.",
+  "years": [
+    {
+      "year": 2019,
+      "scenes": [],
+      "coverage": 1,
+      "comparableCoverage": 1,
+      "waterKm2": null,
+      "lossKm2": null,
+      "gainKm2": null
+    },
+    {
+      "year": 2022,
+      "scenes": [],
+      "coverage": 1,
+      "comparableCoverage": 1,
+      "waterKm2": null,
+      "lossKm2": null,
+      "gainKm2": null
+    },
+    {
+      "year": 2024,
+      "scenes": [],
+      "coverage": 1,
+      "comparableCoverage": 1,
+      "waterKm2": null,
+      "lossKm2": null,
+      "gainKm2": null
+    }
+  ]
+}
